@@ -20,7 +20,7 @@ final class PersistenceTests: XCTestCase {
 
     func testPhraseEntryRoundTrip() throws {
         let breakdown = [
-            BreakdownItem(token: "遅れます", reading: "おくれます", gloss: "will be late"),
+            BreakdownItem(token: "遅れます", reading: "おくれます", romaji: "okuremasu", gloss: "will be late"),
         ]
         let entry = PhraseEntry(
             query: "I'm running late",

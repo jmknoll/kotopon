@@ -10,8 +10,10 @@
 		34DB3AAFF73D34DD26BE7090 /* PersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB676734ECF6BE5DA97B79F /* PersistenceTests.swift */; };
 		697023CE5929DBBBA9B694FE /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 637FB0CEEFAA99D058FF77CE /* ContentView.swift */; };
 		6D226FC53C93DC0BF503E85D /* AdaptivePhrasebookApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23DE7DD185C81BEFF1E64F2 /* AdaptivePhrasebookApp.swift */; };
+		A8098C14E3FB961CB5231775 /* KeychainWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E42DC70BB47DAE5640E8B2 /* KeychainWrapper.swift */; };
 		AD529B4FFAAC63BD2D4FEDA0 /* Concept.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4987BDE6ADD06635C90F6279 /* Concept.swift */; };
 		B7B75B4433450A521516B215 /* BreakdownItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13E252F5775A5BFADFD6CBF5 /* BreakdownItem.swift */; };
+		CA2740B6838249EB9E317B06 /* KeychainWrapperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 832AE07670AD34A1ECE61FC0 /* KeychainWrapperTests.swift */; };
 		D2B25DF1BAE31BC450335C84 /* PhraseEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6C11DB986B319965D4AC41 /* PhraseEntry.swift */; };
 /* End PBXBuildFile section */
 
@@ -32,9 +34,11 @@
 		5824E73B08F26865931FC41C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		637FB0CEEFAA99D058FF77CE /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		6BB676734ECF6BE5DA97B79F /* PersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTests.swift; sourceTree = "<group>"; };
+		832AE07670AD34A1ECE61FC0 /* KeychainWrapperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainWrapperTests.swift; sourceTree = "<group>"; };
 		88D80C17AA398620533FA1D3 /* AdaptivePhrasebookTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AdaptivePhrasebookTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA9233A830891242625268BE /* AdaptivePhrasebook.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AdaptivePhrasebook.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D23DE7DD185C81BEFF1E64F2 /* AdaptivePhrasebookApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptivePhrasebookApp.swift; sourceTree = "<group>"; };
+		D2E42DC70BB47DAE5640E8B2 /* KeychainWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainWrapper.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -54,6 +58,7 @@
 				637FB0CEEFAA99D058FF77CE /* ContentView.swift */,
 				5824E73B08F26865931FC41C /* Info.plist */,
 				392AA7D536B6FC1148635C88 /* Models */,
+				D285357153F4A08993425DA7 /* Services */,
 			);
 			path = AdaptivePhrasebook;
 			sourceTree = "<group>";
@@ -77,9 +82,18 @@
 			);
 			sourceTree = "<group>";
 		};
+		D285357153F4A08993425DA7 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				D2E42DC70BB47DAE5640E8B2 /* KeychainWrapper.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
 		E36AFF3EBA700AAC0178E2E6 /* AdaptivePhrasebookTests */ = {
 			isa = PBXGroup;
 			children = (
+				832AE07670AD34A1ECE61FC0 /* KeychainWrapperTests.swift */,
 				6BB676734ECF6BE5DA97B79F /* PersistenceTests.swift */,
 			);
 			path = AdaptivePhrasebookTests;
@@ -162,6 +176,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CA2740B6838249EB9E317B06 /* KeychainWrapperTests.swift in Sources */,
 				34DB3AAFF73D34DD26BE7090 /* PersistenceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -174,6 +189,7 @@
 				B7B75B4433450A521516B215 /* BreakdownItem.swift in Sources */,
 				AD529B4FFAAC63BD2D4FEDA0 /* Concept.swift in Sources */,
 				697023CE5929DBBBA9B694FE /* ContentView.swift in Sources */,
+				A8098C14E3FB961CB5231775 /* KeychainWrapper.swift in Sources */,
 				D2B25DF1BAE31BC450335C84 /* PhraseEntry.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
