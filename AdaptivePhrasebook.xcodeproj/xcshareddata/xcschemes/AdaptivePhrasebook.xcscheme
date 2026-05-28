@@ -21,6 +21,20 @@
                ReferencedContainer = "container:AdaptivePhrasebook.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "AAC1A70B9D7D3C3BD56AFE63"
+               BuildableName = "AdaptivePhrasebookTests.xctest"
+               BlueprintName = "AdaptivePhrasebookTests"
+               ReferencedContainer = "container:AdaptivePhrasebook.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -39,6 +53,17 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "AAC1A70B9D7D3C3BD56AFE63"
+               BuildableName = "AdaptivePhrasebookTests.xctest"
+               BlueprintName = "AdaptivePhrasebookTests"
+               ReferencedContainer = "container:AdaptivePhrasebook.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

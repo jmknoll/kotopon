@@ -3,10 +3,11 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 63;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		34DB3AAFF73D34DD26BE7090 /* PersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB676734ECF6BE5DA97B79F /* PersistenceTests.swift */; };
 		697023CE5929DBBBA9B694FE /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 637FB0CEEFAA99D058FF77CE /* ContentView.swift */; };
 		6D226FC53C93DC0BF503E85D /* AdaptivePhrasebookApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23DE7DD185C81BEFF1E64F2 /* AdaptivePhrasebookApp.swift */; };
 		AD529B4FFAAC63BD2D4FEDA0 /* Concept.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4987BDE6ADD06635C90F6279 /* Concept.swift */; };
@@ -14,13 +15,25 @@
 		D2B25DF1BAE31BC450335C84 /* PhraseEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6C11DB986B319965D4AC41 /* PhraseEntry.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		B6E973F2DCC9EA535D070398 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 57D89B3EB4C766C34E91D89E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FC6F4BDAB89710481BD36706;
+			remoteInfo = AdaptivePhrasebook;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		0B6C11DB986B319965D4AC41 /* PhraseEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseEntry.swift; sourceTree = "<group>"; };
 		13E252F5775A5BFADFD6CBF5 /* BreakdownItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreakdownItem.swift; sourceTree = "<group>"; };
 		4987BDE6ADD06635C90F6279 /* Concept.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Concept.swift; sourceTree = "<group>"; };
 		5824E73B08F26865931FC41C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		637FB0CEEFAA99D058FF77CE /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		AA9233A830891242625268BE /* AdaptivePhrasebook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AdaptivePhrasebook.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6BB676734ECF6BE5DA97B79F /* PersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTests.swift; sourceTree = "<group>"; };
+		88D80C17AA398620533FA1D3 /* AdaptivePhrasebookTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AdaptivePhrasebookTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA9233A830891242625268BE /* AdaptivePhrasebook.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AdaptivePhrasebook.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D23DE7DD185C81BEFF1E64F2 /* AdaptivePhrasebookApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptivePhrasebookApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -29,6 +42,7 @@
 			isa = PBXGroup;
 			children = (
 				AA9233A830891242625268BE /* AdaptivePhrasebook.app */,
+				88D80C17AA398620533FA1D3 /* AdaptivePhrasebookTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -58,13 +72,40 @@
 			isa = PBXGroup;
 			children = (
 				368CCDB24BC11D53293D1277 /* AdaptivePhrasebook */,
+				E36AFF3EBA700AAC0178E2E6 /* AdaptivePhrasebookTests */,
 				1E293AA5A1761CD196712125 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		E36AFF3EBA700AAC0178E2E6 /* AdaptivePhrasebookTests */ = {
+			isa = PBXGroup;
+			children = (
+				6BB676734ECF6BE5DA97B79F /* PersistenceTests.swift */,
+			);
+			path = AdaptivePhrasebookTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		AAC1A70B9D7D3C3BD56AFE63 /* AdaptivePhrasebookTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F53E0E7A1C55BC7562EE3B71 /* Build configuration list for PBXNativeTarget "AdaptivePhrasebookTests" */;
+			buildPhases = (
+				2B21D880709EE7470791305A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D1FC2930C13FA84E691139E5 /* PBXTargetDependency */,
+			);
+			name = AdaptivePhrasebookTests;
+			packageProductDependencies = (
+			);
+			productName = AdaptivePhrasebookTests;
+			productReference = 88D80C17AA398620533FA1D3 /* AdaptivePhrasebookTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		FC6F4BDAB89710481BD36706 /* AdaptivePhrasebook */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = FA63B04CA39D420E5D1E98C9 /* Build configuration list for PBXNativeTarget "AdaptivePhrasebook" */;
@@ -106,15 +147,25 @@
 			);
 			mainGroup = 725B092118DE99424863BCDD;
 			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				FC6F4BDAB89710481BD36706 /* AdaptivePhrasebook */,
+				AAC1A70B9D7D3C3BD56AFE63 /* AdaptivePhrasebookTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXSourcesBuildPhase section */
+		2B21D880709EE7470791305A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				34DB3AAFF73D34DD26BE7090 /* PersistenceTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		D9732C5A1839C0428A666F44 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -128,6 +179,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D1FC2930C13FA84E691139E5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FC6F4BDAB89710481BD36706 /* AdaptivePhrasebook */;
+			targetProxy = B6E973F2DCC9EA535D070398 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		122DF7F554C6A479CB18748A /* Release */ = {
@@ -193,7 +252,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = J58DBXYSS4;
 				INFOPLIST_FILE = AdaptivePhrasebook/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -213,7 +271,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = J58DBXYSS4;
 				INFOPLIST_FILE = AdaptivePhrasebook/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -224,6 +281,44 @@
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BA1BD0AD40DA9FBB12B12AB2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jmknoll.adaptivedict.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AdaptivePhrasebook.app/AdaptivePhrasebook";
+			};
+			name = Debug;
+		};
+		BA7E60F87C4FF223F6CFF47B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jmknoll.adaptivedict.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AdaptivePhrasebook.app/AdaptivePhrasebook";
 			};
 			name = Release;
 		};
@@ -299,6 +394,15 @@
 			buildConfigurations = (
 				FB2D6ADC270D1896F4614FFD /* Debug */,
 				122DF7F554C6A479CB18748A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F53E0E7A1C55BC7562EE3B71 /* Build configuration list for PBXNativeTarget "AdaptivePhrasebookTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA1BD0AD40DA9FBB12B12AB2 /* Debug */,
+				BA7E60F87C4FF223F6CFF47B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

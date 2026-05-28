@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 @main
 struct AdaptivePhrasebookApp: App {
@@ -6,5 +7,6 @@ struct AdaptivePhrasebookApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: [PhraseEntry.self, Concept.self])
     }
 }

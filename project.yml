@@ -21,10 +21,13 @@ schemes:
     build:
       targets:
         AdaptivePhrasebook: all
+        AdaptivePhrasebookTests: [testing]
     run:
       config: Debug
     test:
       config: Debug
+      targets:
+        - AdaptivePhrasebookTests
     profile:
       config: Release
     analyze:
@@ -53,3 +56,17 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.jmknoll.adaptivedict
         CODE_SIGN_STYLE: Automatic
         SWIFT_VERSION: "6.0"
+
+  AdaptivePhrasebookTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: AdaptivePhrasebookTests
+    dependencies:
+      - target: AdaptivePhrasebook
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jmknoll.adaptivedict.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
