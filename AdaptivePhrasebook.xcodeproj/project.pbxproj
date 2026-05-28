@@ -7,7 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		293A217873C8A3EE8B4D1BA2 /* GeminiClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED36E0D6A980EF161DE284C /* GeminiClient.swift */; };
 		34DB3AAFF73D34DD26BE7090 /* PersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB676734ECF6BE5DA97B79F /* PersistenceTests.swift */; };
+		4852DD98FA706BA95F55C036 /* GeminiSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75B08602388401E2DA49CE56 /* GeminiSchema.swift */; };
+		62F39A63CA59B7A9827B361E /* GeminiClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 008C30A9EC6D301250EAB73A /* GeminiClientTests.swift */; };
 		697023CE5929DBBBA9B694FE /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 637FB0CEEFAA99D058FF77CE /* ContentView.swift */; };
 		6D226FC53C93DC0BF503E85D /* AdaptivePhrasebookApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23DE7DD185C81BEFF1E64F2 /* AdaptivePhrasebookApp.swift */; };
 		93F4B338DC441E23C07695C7 /* APIKeyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D35727DB29D4CC23A9E3AB08 /* APIKeyStore.swift */; };
@@ -30,6 +33,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		008C30A9EC6D301250EAB73A /* GeminiClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiClientTests.swift; sourceTree = "<group>"; };
 		0B6C11DB986B319965D4AC41 /* PhraseEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseEntry.swift; sourceTree = "<group>"; };
 		13E252F5775A5BFADFD6CBF5 /* BreakdownItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreakdownItem.swift; sourceTree = "<group>"; };
 		396322AF9B74FD4C54363114 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -37,12 +41,14 @@
 		5824E73B08F26865931FC41C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		637FB0CEEFAA99D058FF77CE /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		6BB676734ECF6BE5DA97B79F /* PersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTests.swift; sourceTree = "<group>"; };
+		75B08602388401E2DA49CE56 /* GeminiSchema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiSchema.swift; sourceTree = "<group>"; };
 		832AE07670AD34A1ECE61FC0 /* KeychainWrapperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainWrapperTests.swift; sourceTree = "<group>"; };
 		88D80C17AA398620533FA1D3 /* AdaptivePhrasebookTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AdaptivePhrasebookTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA9233A830891242625268BE /* AdaptivePhrasebook.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AdaptivePhrasebook.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D23DE7DD185C81BEFF1E64F2 /* AdaptivePhrasebookApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptivePhrasebookApp.swift; sourceTree = "<group>"; };
 		D2E42DC70BB47DAE5640E8B2 /* KeychainWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainWrapper.swift; sourceTree = "<group>"; };
 		D35727DB29D4CC23A9E3AB08 /* APIKeyStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIKeyStore.swift; sourceTree = "<group>"; };
+		DED36E0D6A980EF161DE284C /* GeminiClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiClient.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -99,6 +105,8 @@
 			isa = PBXGroup;
 			children = (
 				D35727DB29D4CC23A9E3AB08 /* APIKeyStore.swift */,
+				DED36E0D6A980EF161DE284C /* GeminiClient.swift */,
+				75B08602388401E2DA49CE56 /* GeminiSchema.swift */,
 				D2E42DC70BB47DAE5640E8B2 /* KeychainWrapper.swift */,
 			);
 			path = Services;
@@ -107,6 +115,7 @@
 		E36AFF3EBA700AAC0178E2E6 /* AdaptivePhrasebookTests */ = {
 			isa = PBXGroup;
 			children = (
+				008C30A9EC6D301250EAB73A /* GeminiClientTests.swift */,
 				832AE07670AD34A1ECE61FC0 /* KeychainWrapperTests.swift */,
 				6BB676734ECF6BE5DA97B79F /* PersistenceTests.swift */,
 			);
@@ -190,6 +199,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				62F39A63CA59B7A9827B361E /* GeminiClientTests.swift in Sources */,
 				CA2740B6838249EB9E317B06 /* KeychainWrapperTests.swift in Sources */,
 				34DB3AAFF73D34DD26BE7090 /* PersistenceTests.swift in Sources */,
 			);
@@ -204,6 +214,8 @@
 				B7B75B4433450A521516B215 /* BreakdownItem.swift in Sources */,
 				AD529B4FFAAC63BD2D4FEDA0 /* Concept.swift in Sources */,
 				697023CE5929DBBBA9B694FE /* ContentView.swift in Sources */,
+				293A217873C8A3EE8B4D1BA2 /* GeminiClient.swift in Sources */,
+				4852DD98FA706BA95F55C036 /* GeminiSchema.swift in Sources */,
 				A8098C14E3FB961CB5231775 /* KeychainWrapper.swift in Sources */,
 				D2B25DF1BAE31BC450335C84 /* PhraseEntry.swift in Sources */,
 				A11FB6587C3497E14FF702AB /* SettingsView.swift in Sources */,
