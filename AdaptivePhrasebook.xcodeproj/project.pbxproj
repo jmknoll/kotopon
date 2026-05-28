@@ -3,18 +3,24 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 63;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		697023CE5929DBBBA9B694FE /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 637FB0CEEFAA99D058FF77CE /* ContentView.swift */; };
 		6D226FC53C93DC0BF503E85D /* AdaptivePhrasebookApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23DE7DD185C81BEFF1E64F2 /* AdaptivePhrasebookApp.swift */; };
+		AD529B4FFAAC63BD2D4FEDA0 /* Concept.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4987BDE6ADD06635C90F6279 /* Concept.swift */; };
+		B7B75B4433450A521516B215 /* BreakdownItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13E252F5775A5BFADFD6CBF5 /* BreakdownItem.swift */; };
+		D2B25DF1BAE31BC450335C84 /* PhraseEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6C11DB986B319965D4AC41 /* PhraseEntry.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0B6C11DB986B319965D4AC41 /* PhraseEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseEntry.swift; sourceTree = "<group>"; };
+		13E252F5775A5BFADFD6CBF5 /* BreakdownItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreakdownItem.swift; sourceTree = "<group>"; };
+		4987BDE6ADD06635C90F6279 /* Concept.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Concept.swift; sourceTree = "<group>"; };
 		5824E73B08F26865931FC41C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		637FB0CEEFAA99D058FF77CE /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		AA9233A830891242625268BE /* AdaptivePhrasebook.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AdaptivePhrasebook.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA9233A830891242625268BE /* AdaptivePhrasebook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AdaptivePhrasebook.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D23DE7DD185C81BEFF1E64F2 /* AdaptivePhrasebookApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptivePhrasebookApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -33,8 +39,19 @@
 				D23DE7DD185C81BEFF1E64F2 /* AdaptivePhrasebookApp.swift */,
 				637FB0CEEFAA99D058FF77CE /* ContentView.swift */,
 				5824E73B08F26865931FC41C /* Info.plist */,
+				392AA7D536B6FC1148635C88 /* Models */,
 			);
 			path = AdaptivePhrasebook;
+			sourceTree = "<group>";
+		};
+		392AA7D536B6FC1148635C88 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				13E252F5775A5BFADFD6CBF5 /* BreakdownItem.swift */,
+				4987BDE6ADD06635C90F6279 /* Concept.swift */,
+				0B6C11DB986B319965D4AC41 /* PhraseEntry.swift */,
+			);
+			path = Models;
 			sourceTree = "<group>";
 		};
 		725B092118DE99424863BCDD = {
@@ -89,7 +106,6 @@
 			);
 			mainGroup = 725B092118DE99424863BCDD;
 			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -104,7 +120,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				6D226FC53C93DC0BF503E85D /* AdaptivePhrasebookApp.swift in Sources */,
+				B7B75B4433450A521516B215 /* BreakdownItem.swift in Sources */,
+				AD529B4FFAAC63BD2D4FEDA0 /* Concept.swift in Sources */,
 				697023CE5929DBBBA9B694FE /* ContentView.swift in Sources */,
+				D2B25DF1BAE31BC450335C84 /* PhraseEntry.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -174,6 +193,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = J58DBXYSS4;
 				INFOPLIST_FILE = AdaptivePhrasebook/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -193,6 +213,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = J58DBXYSS4;
 				INFOPLIST_FILE = AdaptivePhrasebook/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
