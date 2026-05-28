@@ -1,0 +1,55 @@
+name: AdaptivePhrasebook
+options:
+  bundleIdPrefix: com.jmknoll.adaptivedict
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  defaultConfig: Debug
+
+configs:
+  Debug: debug
+  Release: release
+
+settings:
+  base:
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    SWIFT_VERSION: "6.0"
+    ENABLE_PREVIEWS: YES
+
+schemes:
+  AdaptivePhrasebook:
+    build:
+      targets:
+        AdaptivePhrasebook: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
+targets:
+  AdaptivePhrasebook:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: AdaptivePhrasebook
+        createIntermediateGroups: true
+    info:
+      path: AdaptivePhrasebook/Info.plist
+      properties:
+        CFBundleDisplayName: Adaptive Phrasebook
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jmknoll.adaptivedict
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "6.0"
