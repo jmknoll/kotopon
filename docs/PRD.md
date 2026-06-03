@@ -129,9 +129,13 @@ Implement `PromptAssembler`: takes an English query string and an array of conce
 
 Define the JSON response schema here. At minimum: `translations` (array of strings), `breakdown` (array of token objects), `explanation` (string), `newConcepts` (array of strings).
 
-> **Open question (decide at this step):** Maximum concept set size to inject. Injecting hundreds of labels may degrade prompt quality or exceed token limits. Consider a simple recency/frequency truncation strategy.
+> **Resolved at Step 8:** Concept injection is capped at 50 labels (`PromptAssembler.conceptLimit`). Caller passes labels sorted by recency; assembler takes the first 50. Beyond this the prompt grows without meaningfully improving explanation quality.
 
-> **Open question (decide at this step):** Exact JSON schema. Nail down field names and types before wiring the parser.
+> **Resolved at Step 8:** JSON schema defined in `PromptAssembler.responseSchema` and matches `TranslationResponse`. Fields: `translations` (array of strings), `breakdown` (array of `{token, reading, romaji, gloss}`), `explanation` (string), `newConcepts` (array of strings).
+
+> **TODO (Step 9):** Wire `PromptAssembler.assemble(query:knownConcepts:)` into the query flow. Fetch concept labels via `ConceptStore.allLabels()`, pass to assembler, then forward `system`, `user`, and `schema` to `GeminiClient.generate`. Both `ConceptStore` and `GeminiClient` are under construction and will be integrated here.
+
+> **TODO (Step 11):** After a successful query, extract `TranslationResponse.newConcepts` and write them to the concept store via `ConceptStore.upsert(labels:)`.
 
 ### Step 9 — Query screen
 
