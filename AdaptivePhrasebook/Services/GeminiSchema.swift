@@ -1,6 +1,6 @@
 // Represents a Gemini responseSchema definition.
 // Using a class (not struct) to allow recursive `items` reference for array schemas.
-final class GeminiSchema: Encodable {
+final class GeminiSchema: Encodable, @unchecked Sendable {
     let type: String
     let description: String?
     let properties: [String: GeminiSchema]?
