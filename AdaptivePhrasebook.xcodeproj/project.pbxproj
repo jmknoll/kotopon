@@ -18,8 +18,12 @@
 		A8098C14E3FB961CB5231775 /* KeychainWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E42DC70BB47DAE5640E8B2 /* KeychainWrapper.swift */; };
 		AD529B4FFAAC63BD2D4FEDA0 /* Concept.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4987BDE6ADD06635C90F6279 /* Concept.swift */; };
 		B7B75B4433450A521516B215 /* BreakdownItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13E252F5775A5BFADFD6CBF5 /* BreakdownItem.swift */; };
+		74B7438387D84423AD4CB0FF /* ConceptStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C45180D42194D89AF77900E /* ConceptStore.swift */; };
+		7D3D7C210E3442E982FFA0B5 /* PromptAssembler.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3650297184C429397EF952B /* PromptAssembler.swift */; };
 		CA2740B6838249EB9E317B06 /* KeychainWrapperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 832AE07670AD34A1ECE61FC0 /* KeychainWrapperTests.swift */; };
 		D2B25DF1BAE31BC450335C84 /* PhraseEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6C11DB986B319965D4AC41 /* PhraseEntry.swift */; };
+		E0D4613A61B246FDA163152C /* ConceptStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3417FC859D2A484FB3DAC3D8 /* ConceptStoreTests.swift */; };
+		0F68808FBD6F4FA5869CD193 /* PromptAssemblerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2692684AC8047CAAC15AE2E /* PromptAssemblerTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -49,6 +53,10 @@
 		D2E42DC70BB47DAE5640E8B2 /* KeychainWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainWrapper.swift; sourceTree = "<group>"; };
 		D35727DB29D4CC23A9E3AB08 /* APIKeyStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIKeyStore.swift; sourceTree = "<group>"; };
 		DED36E0D6A980EF161DE284C /* GeminiClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiClient.swift; sourceTree = "<group>"; };
+		5C45180D42194D89AF77900E /* ConceptStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConceptStore.swift; sourceTree = "<group>"; };
+		E3650297184C429397EF952B /* PromptAssembler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptAssembler.swift; sourceTree = "<group>"; };
+		3417FC859D2A484FB3DAC3D8 /* ConceptStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConceptStoreTests.swift; sourceTree = "<group>"; };
+		D2692684AC8047CAAC15AE2E /* PromptAssemblerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptAssemblerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -105,9 +113,11 @@
 			isa = PBXGroup;
 			children = (
 				D35727DB29D4CC23A9E3AB08 /* APIKeyStore.swift */,
+				5C45180D42194D89AF77900E /* ConceptStore.swift */,
 				DED36E0D6A980EF161DE284C /* GeminiClient.swift */,
 				75B08602388401E2DA49CE56 /* GeminiSchema.swift */,
 				D2E42DC70BB47DAE5640E8B2 /* KeychainWrapper.swift */,
+				E3650297184C429397EF952B /* PromptAssembler.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -115,9 +125,11 @@
 		E36AFF3EBA700AAC0178E2E6 /* AdaptivePhrasebookTests */ = {
 			isa = PBXGroup;
 			children = (
+				3417FC859D2A484FB3DAC3D8 /* ConceptStoreTests.swift */,
 				008C30A9EC6D301250EAB73A /* GeminiClientTests.swift */,
 				832AE07670AD34A1ECE61FC0 /* KeychainWrapperTests.swift */,
 				6BB676734ECF6BE5DA97B79F /* PersistenceTests.swift */,
+				D2692684AC8047CAAC15AE2E /* PromptAssemblerTests.swift */,
 			);
 			path = AdaptivePhrasebookTests;
 			sourceTree = "<group>";
@@ -199,9 +211,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E0D4613A61B246FDA163152C /* ConceptStoreTests.swift in Sources */,
 				62F39A63CA59B7A9827B361E /* GeminiClientTests.swift in Sources */,
 				CA2740B6838249EB9E317B06 /* KeychainWrapperTests.swift in Sources */,
 				34DB3AAFF73D34DD26BE7090 /* PersistenceTests.swift in Sources */,
+				0F68808FBD6F4FA5869CD193 /* PromptAssemblerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -210,6 +224,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				93F4B338DC441E23C07695C7 /* APIKeyStore.swift in Sources */,
+				74B7438387D84423AD4CB0FF /* ConceptStore.swift in Sources */,
 				6D226FC53C93DC0BF503E85D /* AdaptivePhrasebookApp.swift in Sources */,
 				B7B75B4433450A521516B215 /* BreakdownItem.swift in Sources */,
 				AD529B4FFAAC63BD2D4FEDA0 /* Concept.swift in Sources */,
@@ -218,6 +233,7 @@
 				4852DD98FA706BA95F55C036 /* GeminiSchema.swift in Sources */,
 				A8098C14E3FB961CB5231775 /* KeychainWrapper.swift in Sources */,
 				D2B25DF1BAE31BC450335C84 /* PhraseEntry.swift in Sources */,
+				7D3D7C210E3442E982FFA0B5 /* PromptAssembler.swift in Sources */,
 				A11FB6587C3497E14FF702AB /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
