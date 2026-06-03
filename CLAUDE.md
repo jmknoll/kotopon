@@ -79,12 +79,50 @@ Concept labels are free-form strings produced by the LLM — not entries from a 
 
 ## Project structure
 
-> This section will be updated as the Xcode project is created. Expected top-level groups:
->
-> - `Models/` — SwiftData model types
-> - `Views/` — SwiftUI screens and components
-> - `Services/` — GeminiClient, ConceptStore, KeychainWrapper, PromptAssembler
-> - `Settings/` — API key entry and management
+```
+AdaptivePhrasebook/
+  Models/         — SwiftData model types (PhraseEntry, Concept, BreakdownItem)
+  Views/          — SwiftUI screens and components
+  Services/       — GeminiClient, GeminiSchema, KeychainWrapper, APIKeyStore
+```
+
+`project.yml` (XcodeGen) is the source of truth for the Xcode project. The generated `AdaptivePhrasebook.xcodeproj` is checked in but should not be edited by hand.
+
+---
+
+## Build and tooling
+
+**Regenerate the Xcode project** (required after adding or removing any source file):
+
+```
+xcodegen generate
+```
+
+**Build for simulator:**
+
+```
+xcodebuild \
+  -project AdaptivePhrasebook.xcodeproj \
+  -scheme AdaptivePhrasebook \
+  -destination 'platform=iOS Simulator,id=5BF552BA-4335-4662-BE93-4B16512EF511' \
+  build
+```
+
+The simulator ID above is an iPhone SE (3rd generation) running iOS 17.0.1 — the oldest available iOS 17 target on this machine. If that simulator is gone, find a replacement with:
+
+```
+xcodebuild -showdestinations -scheme AdaptivePhrasebook 2>&1 | grep "OS:17"
+```
+
+**Run tests:**
+
+```
+xcodebuild \
+  -project AdaptivePhrasebook.xcodeproj \
+  -scheme AdaptivePhrasebook \
+  -destination 'platform=iOS Simulator,id=5BF552BA-4335-4662-BE93-4B16512EF511' \
+  test
+```
 
 ---
 
