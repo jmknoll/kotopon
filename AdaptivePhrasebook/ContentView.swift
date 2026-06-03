@@ -8,8 +8,7 @@ struct ContentView: View {
         NavigationStack {
             Group {
                 if apiKeyStore.hasKey {
-                    Text("Query screen coming soon.")
-                        .foregroundStyle(.secondary)
+                    QueryView()
                 } else {
                     ContentUnavailableView {
                         Label("API Key Required", systemImage: "key")
