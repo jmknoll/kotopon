@@ -36,6 +36,11 @@ struct ContentView: View {
                 HistoryView()
             }
             .tabItem { Label("History", systemImage: "clock") }
+
+            NavigationStack {
+                ConceptsView()
+            }
+            .tabItem { Label("Concepts", systemImage: "brain") }
         }
         .sheet(isPresented: $showSettings) {
             NavigationStack {

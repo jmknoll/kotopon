@@ -169,9 +169,6 @@ Build the concepts screen: a list of all `Concept` records showing label, first-
 - Empty states for history and concepts views.
 - Accessibility audit (Dynamic Type, VoiceOver labels on interactive elements).
 - Review all error messages for clarity.
-- TestFlight build.
-- App Store Connect setup: metadata, screenshots, privacy manifest.
-- Submit for review.
 
 ---
 
@@ -195,10 +192,10 @@ Explicit level inference as a persistent artifact (separate from the raw concept
 
 Questions resolved in-line at the step where they were decided.
 
-| Question                                                    | Resolved at | Decision |
-| ----------------------------------------------------------- | ----------- | -------- |
-| Concept label format: free-form vs. controlled surface form | Step 2      | Free-form; deduplication by exact string match |
-| Gemini model selection and structured-output confirmation   | Step 6      | `gemini-2.0-flash`; JSON mode via `responseMimeType` + `responseSchema` |
-| Maximum concept set size injected into a prompt             | Step 8      | 50 (`PromptAssembler.maxConceptsInjected`); most recently first-seen |
+| Question                                                    | Resolved at | Decision                                                                                 |
+| ----------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------- |
+| Concept label format: free-form vs. controlled surface form | Step 2      | Free-form; deduplication by exact string match                                           |
+| Gemini model selection and structured-output confirmation   | Step 6      | `gemini-2.0-flash`; JSON mode via `responseMimeType` + `responseSchema`                  |
+| Maximum concept set size injected into a prompt             | Step 8      | 50 (`PromptAssembler.maxConceptsInjected`); most recently first-seen                     |
 | JSON response schema (field names and types)                | Step 8      | `translations`, `breakdown` (`token/reading/romaji/gloss`), `explanation`, `newConcepts` |
-| Furigana rendering approach                                 | Step 10     | Custom `BreakdownTokenView` (option c); stacked token/reading/romaji/gloss cards |
+| Furigana rendering approach                                 | Step 10     | Custom `BreakdownTokenView` (option c); stacked token/reading/romaji/gloss cards         |
