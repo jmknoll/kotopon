@@ -5,33 +5,41 @@ struct ContentView: View {
     @State private var showSettings = false
 
     var body: some View {
-        NavigationStack {
-            Group {
-                if apiKeyStore.hasKey {
-                    QueryView()
-                } else {
-                    ContentUnavailableView {
-                        Label("API Key Required", systemImage: "key")
-                    } description: {
-                        Text("Add your Gemini API key in Settings to get started.")
-                    } actions: {
-                        Button("Open Settings") { showSettings = true }
-                            .buttonStyle(.borderedProminent)
+        TabView {
+            NavigationStack {
+                Group {
+                    if apiKeyStore.hasKey {
+                        QueryView()
+                    } else {
+                        ContentUnavailableView {
+                            Label("API Key Required", systemImage: "key")
+                        } description: {
+                            Text("Add your Gemini API key in Settings to get started.")
+                        } actions: {
+                            Button("Open Settings") { showSettings = true }
+                                .buttonStyle(.borderedProminent)
+                        }
+                    }
+                }
+                .navigationTitle("Translate")
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { showSettings = true } label: {
+                            Image(systemName: "gear")
+                        }
                     }
                 }
             }
-            .navigationTitle("Adaptive Phrasebook")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { showSettings = true } label: {
-                        Image(systemName: "gear")
-                    }
-                }
+            .tabItem { Label("Translate", systemImage: "character.bubble") }
+
+            NavigationStack {
+                HistoryView()
             }
-            .sheet(isPresented: $showSettings) {
-                NavigationStack {
-                    SettingsView()
-                }
+            .tabItem { Label("History", systemImage: "clock") }
+        }
+        .sheet(isPresented: $showSettings) {
+            NavigationStack {
+                SettingsView()
             }
         }
     }
@@ -40,4 +48,5 @@ struct ContentView: View {
 #Preview {
     ContentView()
         .environment(APIKeyStore())
+        .modelContainer(for: [PhraseEntry.self, Concept.self], inMemory: true)
 }

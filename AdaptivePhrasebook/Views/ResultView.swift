@@ -1,17 +1,17 @@
 import SwiftUI
 
 struct ResultView: View {
-    let response: TranslationResponse
+    let entry: PhraseEntry
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            if !response.translations.isEmpty {
+            if !entry.translations.isEmpty {
                 translationsSection
             }
-            if !response.breakdown.isEmpty {
+            if !entry.breakdown.isEmpty {
                 breakdownSection
             }
-            if !response.explanation.isEmpty {
+            if !entry.explanation.isEmpty {
                 explanationSection
             }
         }
@@ -21,7 +21,7 @@ struct ResultView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Translation")
                 .font(.headline)
-            ForEach(response.translations, id: \.self) { translation in
+            ForEach(entry.translations, id: \.self) { translation in
                 Text(translation)
                     .font(.title2)
                     .textSelection(.enabled)
@@ -35,7 +35,7 @@ struct ResultView: View {
                 .font(.headline)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(alignment: .top, spacing: 10) {
-                    ForEach(Array(response.breakdown.enumerated()), id: \.offset) { _, token in
+                    ForEach(Array(entry.breakdown.enumerated()), id: \.offset) { _, token in
                         BreakdownTokenView(token: token)
                     }
                 }
@@ -48,7 +48,7 @@ struct ResultView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Explanation")
                 .font(.headline)
-            Text(response.explanation)
+            Text(entry.explanation)
                 .fixedSize(horizontal: false, vertical: true)
                 .textSelection(.enabled)
         }
@@ -58,7 +58,7 @@ struct ResultView: View {
 // MARK: - Breakdown token card
 
 struct BreakdownTokenView: View {
-    let token: TranslationResponse.BreakdownToken
+    let token: BreakdownItem
 
     var body: some View {
         VStack(spacing: 3) {
@@ -86,17 +86,17 @@ struct BreakdownTokenView: View {
 // MARK: - Preview
 
 #Preview {
-    let sample = TranslationResponse(
+    let entry = PhraseEntry(
+        query: "I'll be late",
         translations: ["遅れます", "遅刻します"],
         breakdown: [
-            TranslationResponse.BreakdownToken(token: "遅れ", reading: "おくれ", romaji: "okure", gloss: "late"),
-            TranslationResponse.BreakdownToken(token: "ます", reading: "ます", romaji: "masu", gloss: "polite present")
+            BreakdownItem(token: "遅れ", reading: "おくれ", romaji: "okure", gloss: "late"),
+            BreakdownItem(token: "ます", reading: "ます", romaji: "masu", gloss: "polite present")
         ],
-        explanation: "遅れます is the polite non-past form of 遅れる (to be late). The ます ending marks politeness.",
-        newConcepts: ["polite present tense", "masu form"]
+        explanation: "遅れます is the polite non-past form of 遅れる (to be late). The ます ending marks politeness."
     )
     ScrollView {
-        ResultView(response: sample)
+        ResultView(entry: entry)
             .padding()
     }
 }

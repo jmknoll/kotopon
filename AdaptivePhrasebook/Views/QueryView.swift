@@ -14,7 +14,7 @@ struct QueryView: View {
     private enum ViewState {
         case idle
         case loading
-        case success(TranslationResponse)
+        case success(PhraseEntry)
         case error(String)
     }
 
@@ -61,8 +61,8 @@ struct QueryView: View {
                 Spacer()
             }
             .padding()
-        case .success(let response):
-            ResultView(response: response)
+        case .success(let entry):
+            ResultView(entry: entry)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
                 .background(Color(.secondarySystemBackground))
@@ -103,7 +103,7 @@ struct QueryView: View {
                 let entry = ResponseParser.phraseEntry(from: response, query: trimmed)
                 modelContext.insert(entry)
                 try ConceptStore(context: modelContext).upsert(labels: response.newConcepts)
-                viewState = .success(response)
+                viewState = .success(entry)
             } catch {
                 viewState = .error(error.localizedDescription)
             }

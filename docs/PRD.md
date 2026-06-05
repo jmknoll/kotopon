@@ -153,9 +153,11 @@ Implement `ResponseParser`: decode the structured JSON response into the app's m
 
 > **Resolved at Step 11:** `ResponseParser.phraseEntry(from:query:)` maps `TranslationResponse` → `PhraseEntry` (bridging `BreakdownToken` → `BreakdownItem`). After each successful query, `QueryView` inserts the entry into SwiftData and calls `ConceptStore.upsert(labels:)` with `response.newConcepts`. Persistence errors propagate through the existing `do/catch` and surface in the error state.
 
-### Step 12 — History list
+### Step 12 — History list ✅
 
 Build the history screen: a list of past `PhraseEntry` records sorted by recency. Tapping an entry navigates to a read-only result view. Add navigation from the query screen.
+
+> **Resolved at Step 12:** `ResultView` was updated to accept `PhraseEntry` directly (replacing `TranslationResponse`), so the same view serves both live results and history detail. `QueryView` success state now holds `PhraseEntry`. `HistoryView` uses `@Query` sorted by `timestamp` descending; each row shows query, primary translation, and relative time. `ContentView` restructured to a `TabView` (Translate + History tabs, each with its own `NavigationStack`) to prepare for the Concepts tab in Step 13.
 
 ### Step 13 — Concepts view
 
