@@ -14,7 +14,7 @@ struct QueryView: View {
     private enum ViewState {
         case idle
         case loading
-        case success(String)
+        case success(TranslationResponse)
         case error(String)
     }
 
@@ -61,10 +61,8 @@ struct QueryView: View {
                 Spacer()
             }
             .padding()
-        case .success(let rawText):
-            Text(rawText)
-                .font(.system(.body, design: .monospaced))
-                .textSelection(.enabled)
+        case .success(let response):
+            ResultView(response: response)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
                 .background(Color(.secondarySystemBackground))
@@ -102,10 +100,10 @@ struct QueryView: View {
                     user: prompt.user,
                     schema: PromptAssembler.responseSchema
                 )
-                let encoder = JSONEncoder()
-                encoder.outputFormatting = .prettyPrinted
-                let raw = (try? String(data: encoder.encode(response), encoding: .utf8)) ?? "\(response)"
-                viewState = .success(raw)
+                let entry = ResponseParser.phraseEntry(from: response, query: trimmed)
+                modelContext.insert(entry)
+                try ConceptStore(context: modelContext).upsert(labels: response.newConcepts)
+                viewState = .success(response)
             } catch {
                 viewState = .error(error.localizedDescription)
             }

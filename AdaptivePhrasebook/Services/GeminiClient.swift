@@ -24,7 +24,7 @@ enum GeminiError: Error, LocalizedError {
 }
 
 struct GeminiClient: Sendable {
-    static let model = "gemini-2.0-flash"
+    static let model = "gemini-3.1-flash-lite"
 
     private let session: URLSession
 

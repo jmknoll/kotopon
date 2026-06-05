@@ -86,39 +86,39 @@ The app is opinionated about what it is: a phrasebook that adapts, not a course,
 
 Each step is small enough to commit and verify before moving on. Do not skip steps or merge them together without a deliberate reason.
 
-### Step 1 — Xcode project skeleton
+### Step 1 — Xcode project skeleton ✅
 
 Create the Xcode project with SwiftUI and SwiftData enabled. Confirm the app builds and launches to a blank screen on simulator. Commit.
 
-### Step 2 — Data model
+### Step 2 — Data model ✅
 
 Define `PhraseEntry` and `Concept` as SwiftData model types. No persistence wiring yet — just the model definitions and any value types they depend on (e.g., `BreakdownItem`).
 
-> **Open question (decide at this step):** Should concept labels be constrained to a surface form (e.g., always a dictionary-form verb or a grammar pattern name), or is free-form LLM output acceptable for Phase 0? Free-form is simpler to start; controlled form may be needed for reliable deduplication.
+> **Resolved at Step 2:** Free-form LLM output is acceptable for Phase 0. Deduplication is by exact string match on `label`. Controlled surface form is deferred to a future phase.
 
-### Step 3 — SwiftData persistence layer
+### Step 3 — SwiftData persistence layer ✅
 
 Wire SwiftData into the app: `ModelContainer` setup, insert/fetch/delete operations for both model types. Write a simple smoke test (in-memory store) confirming round-trip persistence.
 
-### Step 4 — Keychain wrapper
+### Step 4 — Keychain wrapper ✅
 
 Implement a `KeychainWrapper` type with save, load, and delete operations for a string value under a fixed key. No UI yet. Cover the wrapper with unit tests.
 
-### Step 5 — Settings screen
+### Step 5 — Settings screen ✅
 
 Build the Settings screen: a text field for the API key, a save button, a clear button, and feedback for success/failure. Wire to `KeychainWrapper`. On app launch, check whether a key is present and surface a prompt if not.
 
-### Step 6 — Gemini API client
+### Step 6 — Gemini API client ✅
 
 Implement `GeminiClient`: takes a prompt string and a JSON schema, makes a POST to the Gemini API, and returns a decoded `Decodable` value. Handle HTTP errors, decoding errors, and network errors distinctly. No concept store or prompt assembly yet — test with a hardcoded prompt.
 
-> **Open question (decide at this step):** Which Gemini model? Default to the latest generally available text model. Confirm structured output (JSON mode) is supported and stable.
+> **Resolved at Step 6:** Model is `gemini-2.0-flash`. Structured output is implemented via `generationConfig.responseMimeType = "application/json"` and `responseSchema`. Five distinct error cases: `missingAPIKey`, `networkError`, `httpError`, `emptyResponse`, `decodingError`.
 
-### Step 7 — Concept store
+### Step 7 — Concept store ✅
 
 Implement `ConceptStore`: fetch all concepts from SwiftData, append new concepts, and deduplicate by label. Deduplication in Phase 0 is exact string match. Cover with unit tests using an in-memory store.
 
-### Step 8 — Prompt assembly
+### Step 8 — Prompt assembly ✅
 
 Implement `PromptAssembler`: takes an English query string and an array of concept labels, produces a system prompt and user message ready for `GeminiClient`. The system prompt must instruct the LLM to:
 
@@ -133,23 +133,25 @@ Define the JSON response schema here. At minimum: `translations` (array of strin
 
 > **Resolved at Step 8:** JSON schema defined in `PromptAssembler.responseSchema` and matches `TranslationResponse`. Fields: `translations` (array of strings), `breakdown` (array of `{token, reading, romaji, gloss}`), `explanation` (string), `newConcepts` (array of strings).
 
-> **TODO (Step 9):** Wire `PromptAssembler.assemble(query:knownConcepts:)` into the query flow. Fetch concept labels via `ConceptStore.allLabels()`, pass to assembler, then forward `system`, `user`, and `schema` to `GeminiClient.generate`. Both `ConceptStore` and `GeminiClient` are under construction and will be integrated here.
+> **Resolved at Step 9:** `PromptAssembler.assemble(query:concepts:)` is wired into `QueryView.submit()`. Concept labels are fetched via `ConceptStore.allLabels()` and passed to the assembler; `system`, `user`, and `schema` are forwarded to `GeminiClient.generate`.
 
 > **TODO (Step 11):** After a successful query, extract `TranslationResponse.newConcepts` and write them to the concept store via `ConceptStore.upsert(labels:)`.
 
-### Step 9 — Query screen
+### Step 9 — Query screen ✅
 
 Build the query screen: a text input, a submit button, a loading indicator, and an error state. Wire to `PromptAssembler` and `GeminiClient`. Display raw response text initially — full result rendering comes in Step 10.
 
-### Step 10 — Result display
+### Step 10 — Result display ✅
 
 Build the result view: translation(s), word-by-word breakdown, and explanation. Each breakdown item shows the Japanese token, its reading, and its English gloss.
 
-> **Open question (decide at this step):** Furigana rendering. Options: (a) render token + reading as plain paired text, (b) use `AttributedString` with ruby annotations if iOS supports it adequately, (c) a custom `BreakdownRow` component. Decide based on what iOS 17 supports cleanly.
+> **Resolved at Step 10:** Furigana rendering uses option (c) — a custom `BreakdownTokenView` component. Each card shows the Japanese token, hiragana/katakana reading, romaji, and English gloss stacked vertically in a horizontally-scrolling row. SwiftUI `AttributedString` ruby annotations are not cleanly supported on iOS 17.
 
-### Step 11 — Response parsing and concept persistence
+### Step 11 — Response parsing and concept persistence ✅
 
 Implement `ResponseParser`: decode the structured JSON response into the app's model types. After a successful query, extract `newConcepts` from the response and write them to the concept store via `ConceptStore`. Wire the full pipeline: query → prompt → API call → parse → persist → display.
+
+> **Resolved at Step 11:** `ResponseParser.phraseEntry(from:query:)` maps `TranslationResponse` → `PhraseEntry` (bridging `BreakdownToken` → `BreakdownItem`). After each successful query, `QueryView` inserts the entry into SwiftData and calls `ConceptStore.upsert(labels:)` with `response.newConcepts`. Persistence errors propagate through the existing `do/catch` and surface in the error state.
 
 ### Step 12 — History list
 
@@ -189,12 +191,12 @@ Explicit level inference as a persistent artifact (separate from the raw concept
 
 ## Open design questions index
 
-The following questions are intentionally deferred. Each is flagged at the development step where it must be resolved.
+Questions resolved in-line at the step where they were decided.
 
-| Question                                                    | Deferred to |
-| ----------------------------------------------------------- | ----------- |
-| Concept label format: free-form vs. controlled surface form | Step 2      |
-| Gemini model selection and structured-output confirmation   | Step 6      |
-| Maximum concept set size injected into a prompt             | Step 8      |
-| JSON response schema (field names and types)                | Step 8      |
-| Furigana rendering approach                                 | Step 10     |
+| Question                                                    | Resolved at | Decision |
+| ----------------------------------------------------------- | ----------- | -------- |
+| Concept label format: free-form vs. controlled surface form | Step 2      | Free-form; deduplication by exact string match |
+| Gemini model selection and structured-output confirmation   | Step 6      | `gemini-2.0-flash`; JSON mode via `responseMimeType` + `responseSchema` |
+| Maximum concept set size injected into a prompt             | Step 8      | 50 (`PromptAssembler.maxConceptsInjected`); most recently first-seen |
+| JSON response schema (field names and types)                | Step 8      | `translations`, `breakdown` (`token/reading/romaji/gloss`), `explanation`, `newConcepts` |
+| Furigana rendering approach                                 | Step 10     | Custom `BreakdownTokenView` (option c); stacked token/reading/romaji/gloss cards |
