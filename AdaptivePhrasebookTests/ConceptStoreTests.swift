@@ -19,7 +19,7 @@ final class ConceptStoreTests: XCTestCase {
     }
 
     func testUpsertInsertsNewConcepts() throws {
-        try store.upsert(labels: ["te-form", "polite present tense"])
+        try store.upsert(concepts: [entry("te-form"), entry("polite present tense")])
         let labels = try store.allLabels()
         XCTAssertEqual(Set(labels), ["te-form", "polite present tense"])
     }
@@ -28,8 +28,8 @@ final class ConceptStoreTests: XCTestCase {
         let first = Date(timeIntervalSinceReferenceDate: 0)
         let second = Date(timeIntervalSinceReferenceDate: 1000)
 
-        try store.upsert(labels: ["te-form"], at: first)
-        try store.upsert(labels: ["te-form"], at: second)
+        try store.upsert(concepts: [entry("te-form")], at: first)
+        try store.upsert(concepts: [entry("te-form")], at: second)
 
         let concepts = try store.fetchAll()
         XCTAssertEqual(concepts.count, 1)
@@ -39,14 +39,14 @@ final class ConceptStoreTests: XCTestCase {
     }
 
     func testUpsertDeduplicatesWithinBatch() throws {
-        try store.upsert(labels: ["te-form", "te-form", "polite present tense"])
+        try store.upsert(concepts: [entry("te-form"), entry("te-form"), entry("polite present tense")])
         let concepts = try store.fetchAll()
         let teForms = concepts.filter { $0.label == "te-form" }
         XCTAssertEqual(teForms.count, 1)
     }
 
     func testFetchAllReturnsAllConcepts() throws {
-        try store.upsert(labels: ["te-form", "particles", "keigo"])
+        try store.upsert(concepts: [entry("te-form"), entry("particles"), entry("keigo")])
         let concepts = try store.fetchAll()
         XCTAssertEqual(concepts.count, 3)
     }
@@ -57,8 +57,8 @@ final class ConceptStoreTests: XCTestCase {
     }
 
     func testUpsertMixedNewAndExisting() throws {
-        try store.upsert(labels: ["te-form"])
-        try store.upsert(labels: ["te-form", "keigo"])
+        try store.upsert(concepts: [entry("te-form")])
+        try store.upsert(concepts: [entry("te-form"), entry("keigo")])
 
         let concepts = try store.fetchAll()
         XCTAssertEqual(concepts.count, 2)
@@ -69,4 +69,20 @@ final class ConceptStoreTests: XCTestCase {
         let keigo = concepts.first { $0.label == "keigo" }!
         XCTAssertEqual(keigo.encounterCount, 1)
     }
+
+    func testUpsertStoresExplanationAndExample() throws {
+        let concept = TranslationResponse.ConceptEntry(
+            label: "masu form",
+            explanation: "Polite verb ending.",
+            exampleSentence: "食べます。"
+        )
+        try store.upsert(concepts: [concept])
+        let stored = try store.fetchAll().first!
+        XCTAssertEqual(stored.explanation, "Polite verb ending.")
+        XCTAssertEqual(stored.exampleSentence, "食べます。")
+    }
+}
+
+private func entry(_ label: String) -> TranslationResponse.ConceptEntry {
+    TranslationResponse.ConceptEntry(label: label, explanation: "", exampleSentence: "")
 }

@@ -35,8 +35,15 @@ struct PromptAssembler {
                 description: "Natural-language explanation of grammar and usage, calibrated to the learner's concept set"
             ),
             "newConcepts": .array(
-                of: .string(description: "A grammar term or vocabulary label introduced in this response"),
-                description: "Concepts that appear in this response but were absent from the learner's existing set"
+                of: .object(
+                    properties: [
+                        "label":          .string(description: "The concept name, e.g. 'masu form' or 'te-form'"),
+                        "explanation":    .string(description: "One or two sentences explaining what this concept is and how it works"),
+                        "exampleSentence": .string(description: "A short Japanese sentence illustrating the concept")
+                    ],
+                    required: ["label", "explanation", "exampleSentence"]
+                ),
+                description: "Concepts introduced in this response that were absent from the learner's existing set"
             )
         ],
         required: ["translations", "breakdown", "explanation", "newConcepts"]
@@ -61,7 +68,7 @@ private extension PromptAssembler {
             "- translations: one or more natural Japanese translations of the input phrase",
             "- breakdown: word-by-word token array for the primary translation; each token has token (Japanese), reading (hiragana/katakana), romaji, and gloss (English meaning)",
             "- explanation: concise natural-language explanation of the grammar and usage",
-            "- newConcepts: grammar terms or vocabulary labels introduced in this response that are NOT in the learner's existing concept set",
+            "- newConcepts: for each grammar or vocabulary concept introduced that is NOT in the learner's existing set, provide a label, a one-to-two sentence explanation of what the concept is and how it works, and a short Japanese example sentence illustrating it",
             ""
         ]
 
@@ -72,7 +79,7 @@ private extension PromptAssembler {
             lines.append("")
             lines.append(contentsOf: concepts.map { "- \($0)" })
             lines.append("")
-            lines.append("Only include a label in newConcepts if it is genuinely absent from the list above.")
+            lines.append("Only include a concept in newConcepts if its label is genuinely absent from the list above.")
         }
 
         return lines.joined(separator: "\n")
@@ -90,12 +97,18 @@ struct TranslationResponse: Codable {
     let translations: [String]
     let breakdown: [BreakdownToken]
     let explanation: String
-    let newConcepts: [String]
+    let newConcepts: [ConceptEntry]
 
     struct BreakdownToken: Codable {
         let token: String
         let reading: String
         let romaji: String
         let gloss: String
+    }
+
+    struct ConceptEntry: Codable {
+        let label: String
+        let explanation: String
+        let exampleSentence: String
     }
 }

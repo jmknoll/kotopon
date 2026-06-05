@@ -21,7 +21,7 @@ struct HistoryView: View {
                     Text(entry.translations.first ?? "")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                    Text(entry.timestamp, style: .relative)
+                    Text(relativeLabel(for: entry.timestamp))
                         .font(.caption)
                         .foregroundStyle(.tertiary)
                 }
@@ -30,6 +30,17 @@ struct HistoryView: View {
         }
         .navigationTitle("History")
     }
+}
+
+private func relativeLabel(for date: Date) -> String {
+    let calendar = Calendar.current
+    let now = Date.now
+    if calendar.isDateInToday(date)     { return "Today" }
+    if calendar.isDateInYesterday(date) { return "Yesterday" }
+    let days = calendar.dateComponents([.day], from: date, to: now).day ?? 0
+    if days < 7  { return "Last week" }
+    if days < 30 { return "Last month" }
+    return date.formatted(date: .abbreviated, time: .omitted)
 }
 
 #Preview {

@@ -44,7 +44,9 @@ final class PromptAssemblerTests: XCTestCase {
                 {"token": "遅れます", "reading": "おくれます", "romaji": "okuremasu", "gloss": "will be late"}
             ],
             "explanation": "Polite form of 遅れる.",
-            "newConcepts": ["polite present tense"]
+            "newConcepts": [
+                {"label": "polite present tense", "explanation": "The masu form marks polite speech.", "exampleSentence": "食べます。"}
+            ]
         }
         """
         let data = Data(json.utf8)
@@ -52,7 +54,9 @@ final class PromptAssemblerTests: XCTestCase {
         XCTAssertEqual(response.translations, ["遅れます"])
         XCTAssertEqual(response.breakdown.count, 1)
         XCTAssertEqual(response.breakdown[0].romaji, "okuremasu")
-        XCTAssertEqual(response.newConcepts, ["polite present tense"])
+        XCTAssertEqual(response.newConcepts.count, 1)
+        XCTAssertEqual(response.newConcepts[0].label, "polite present tense")
+        XCTAssertEqual(response.newConcepts[0].exampleSentence, "食べます。")
     }
 
     func testTranslationResponseHandlesEmptyArrays() throws {

@@ -21,10 +21,22 @@ struct ResultView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Translation")
                 .font(.headline)
-            ForEach(entry.translations, id: \.self) { translation in
-                Text(translation)
-                    .font(.title2)
-                    .textSelection(.enabled)
+            ForEach(Array(entry.translations.enumerated()), id: \.offset) { index, translation in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(translation)
+                        .font(.title2)
+                        .textSelection(.enabled)
+                    if index == 0 && !entry.breakdown.isEmpty {
+                        Text(entry.breakdown.map(\.reading).joined())
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                            .textSelection(.enabled)
+                        Text(entry.breakdown.map(\.romaji).joined(separator: " "))
+                            .font(.body)
+                            .foregroundStyle(.tertiary)
+                            .textSelection(.enabled)
+                    }
+                }
             }
         }
     }

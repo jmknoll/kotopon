@@ -102,7 +102,7 @@ struct QueryView: View {
                 )
                 let entry = ResponseParser.phraseEntry(from: response, query: trimmed)
                 modelContext.insert(entry)
-                try ConceptStore(context: modelContext).upsert(labels: response.newConcepts)
+                try ConceptStore(context: modelContext).upsert(concepts: response.newConcepts)
                 viewState = .success(entry)
             } catch {
                 viewState = .error(error.localizedDescription)

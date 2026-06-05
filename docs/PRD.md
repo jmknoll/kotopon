@@ -159,9 +159,11 @@ Build the history screen: a list of past `PhraseEntry` records sorted by recency
 
 > **Resolved at Step 12:** `ResultView` was updated to accept `PhraseEntry` directly (replacing `TranslationResponse`), so the same view serves both live results and history detail. `QueryView` success state now holds `PhraseEntry`. `HistoryView` uses `@Query` sorted by `timestamp` descending; each row shows query, primary translation, and relative time. `ContentView` restructured to a `TabView` (Translate + History tabs, each with its own `NavigationStack`) to prepare for the Concepts tab in Step 13.
 
-### Step 13 — Concepts view
+### Step 13 — Concepts view ✅
 
 Build the concepts screen: a list of all `Concept` records showing label, first-seen date, and encounter count. Read-only. Add it to the app's navigation.
+
+> **Resolved at Step 13:** `ConceptsView` uses `@Query` sorted alphabetically by label. Each row shows the label, first-seen date (abbreviated), and encounter count. Added as a third tab ("Concepts", brain icon) in `ContentView`.
 
 ### Step 14 — Polish, testing, and App Store preparation
 
